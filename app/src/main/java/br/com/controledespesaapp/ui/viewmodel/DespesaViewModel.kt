@@ -18,7 +18,6 @@ class DespesaViewModel : ViewModel() {
     private val _uiState = MutableStateFlow(
         DespesaScreenUiState()
     )
-
     val uiState = _uiState.asStateFlow()
 
     private var todasDespesas: List<Despesa> = emptyList()

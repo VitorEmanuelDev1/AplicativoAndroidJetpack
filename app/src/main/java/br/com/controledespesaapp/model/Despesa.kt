@@ -3,10 +3,9 @@ package br.com.controledespesaapp.model
 data class Despesa(
     val descricao: String,
     val valor: Double,
-    val categoria: String // "Alimentação", "Transporte" ou "Lazer"
+    val categoria: String
 )
 
-// Dados de exemplo apenas para visualizar no @Preview da tela
 val sampleDespesas = listOf(
     Despesa(descricao = "Almoço Executivo", valor = 35.00, categoria = "Alimentação"),
     Despesa(descricao = "Corrida de Uber", valor = 18.50, categoria = "Transporte"),

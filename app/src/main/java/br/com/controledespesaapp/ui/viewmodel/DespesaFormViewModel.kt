@@ -15,23 +15,19 @@ class DespesaFormViewModel : ViewModel() {
     private val _uiState = MutableStateFlow(DespesaFormScreenUiState())
     val uiState = _uiState.asStateFlow()
 
-    // Atualiza a descrição digitada.
     fun atualizarDescricao(novaDescricao: String) {
         _uiState.update { it.copy(descricao = novaDescricao, erro = "") }
     }
 
-    // Atualiza o valor digitado.
     fun atualizarValor(novoValor: String) {
         _uiState.update { it.copy(valor = novoValor, erro = "") }
     }
 
-    // Atualiza a categoria digitada.
     fun atualizarCategoria(novaCategoria: String) {
         _uiState.update { it.copy(categoria = novaCategoria, erro = "") }
     }
 
-    // Valida os campos e salva a despesa.
-    // Retorna true quando salva e false quando encontra algum erro.
+
     fun salvar(): Boolean {
         val estadoAtual = _uiState.value
         val valorConvertido = estadoAtual.valor.replace(",", ".").toDoubleOrNull()

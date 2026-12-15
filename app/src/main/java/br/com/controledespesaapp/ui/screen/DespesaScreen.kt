@@ -60,14 +60,12 @@ private fun DespesaScreenContent(
         verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
 
-        // 1. Resumo das despesas
         ResumoDespesasCard(
             totalGasto = uiState.totalGasto,
             quantidadeItens = uiState.quantidadeItens,
             modifier = Modifier.padding(top = 16.dp)
         )
 
-        // 2. Campo de filtro
         FiltroTextField(
             textoFiltro = uiState.filtro,
             onFiltroChange = onFiltroChange
@@ -79,7 +77,6 @@ private fun DespesaScreenContent(
             fontWeight = FontWeight.Bold
         )
 
-        // 3. Lista de despesas
         LazyColumn(
             modifier = Modifier.weight(1f),
             verticalArrangement = Arrangement.spacedBy(8.dp),
@@ -97,7 +94,6 @@ private fun DespesaScreenContent(
     }
 }
 
-// Preview da tela
 @Preview(showBackground = true)
 @Composable
 private fun DespesaScreenPreview() {

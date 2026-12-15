@@ -27,7 +27,6 @@ import androidx.compose.ui.unit.sp
 import br.com.controledespesaapp.ui.theme.ControleDespesaAppTheme
 import br.com.controledespesaapp.ui.viewmodel.DespesaFormViewModel
 
-// Estado do formulário
 data class DespesaFormScreenUiState(
     val descricao: String = "",
     val valor: String = "",
@@ -35,7 +34,6 @@ data class DespesaFormScreenUiState(
     val erro: String = ""
 )
 
-// Tela conectada ao ViewModel
 @Composable
 fun DespesaFormScreen(
     viewModel: DespesaFormViewModel,
@@ -58,7 +56,6 @@ fun DespesaFormScreen(
     )
 }
 
-// Conteúdo visual do formulário
 @Composable
 private fun DespesaFormContent(
     uiState: DespesaFormScreenUiState,
@@ -81,7 +78,6 @@ private fun DespesaFormContent(
             fontWeight = FontWeight.Bold
         )
 
-        // Campo de descrição
         OutlinedTextField(
             value = uiState.descricao,
             onValueChange = onDescricaoChange,
@@ -95,7 +91,6 @@ private fun DespesaFormContent(
             )
         )
 
-        // Campo de valor
         OutlinedTextField(
             value = uiState.valor,
             onValueChange = onValorChange,
@@ -108,7 +103,6 @@ private fun DespesaFormContent(
             )
         )
 
-        // Campo de categoria
         OutlinedTextField(
             value = uiState.categoria,
             onValueChange = onCategoriaChange,
@@ -124,7 +118,6 @@ private fun DespesaFormContent(
             )
         )
 
-        // Mensagem de validação, quando houver erro
         if (uiState.erro.isNotEmpty()) {
             Text(
                 text = uiState.erro,
@@ -132,7 +125,6 @@ private fun DespesaFormContent(
             )
         }
 
-        // Botão para salvar
         Button(
             onClick = onSalvar,
             modifier = Modifier.fillMaxWidth(),
@@ -143,7 +135,6 @@ private fun DespesaFormContent(
     }
 }
 
-// Preview da tela
 @Preview(showBackground = true)
 @Composable
 private fun DespesaFormScreenPreview() {
